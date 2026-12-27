@@ -119,7 +119,7 @@ export default function ProjectModal({ project, onClose }) {
           <div>
             <h4 className="font-['Space_Grotesk'] text-sm font-bold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
               <Layers className="w-4 h-4 text-neutral-400" />
-              DEPLOYED TECH STACK
+              TECH STACK
             </h4>
             <div className="flex flex-wrap gap-2">
               {project.techStack.map((tech) => (
@@ -137,7 +137,7 @@ export default function ProjectModal({ project, onClose }) {
 
         {/* Modal Footer */}
         <div className="px-6 py-3 bg-[#101014] border-t border-neutral-800 flex items-center justify-between font-mono text-xs text-neutral-400">
-          <span>{project.id === 'dont-open-the-door' ? 'STATUS: PLAYABLE DEMO' : project.liveUrl ? 'STATUS: LIVE PROJECT' : 'STATUS: CONCEPT'}</span>
+          <span>{project.id === 'dont-open-the-door' ? 'STATUS: PLAYABLE DEMO' : project.liveUrl || project.id === 'portfolio' ? 'STATUS: LIVE PROJECT' : project.id === 'skillora' ? 'STATUS: CONCEPT' : 'STATUS: DEVELOPMENT PROJECT'}</span>
           <button
             onClick={onClose}
             className="text-white hover:underline"
