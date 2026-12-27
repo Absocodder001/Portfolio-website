@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { projects, getProjectStatus } from '../data/projects';
 import { Terminal as TerminalIcon, CornerDownLeft, Trash2 } from 'lucide-react';
 import { SplitHeading, ScrollReveal } from './ScrollReveal';
 import { cyberAudio } from '../utils/audio';
@@ -16,7 +17,7 @@ export default function TerminalSection() {
       'Available Console Directives:',
       '  • whoami     - Display primary candidate identity',
       '  • skills     - Summarize technical capabilities & stack',
-      '  • projects   - Enumerate key production web deployments',
+      '  • projects   - List the project portfolio and statuses',
       '  • education  - Print university & academic status',
       '  • contact    - Output direct communication coordinates',
       '  • clear      - Flush terminal history buffer',
@@ -37,10 +38,8 @@ export default function TerminalSection() {
       '  [DEV]: Git, GitHub, Vercel Edge Deployment, Three.js 3D WebGL'
     ],
     projects: [
-      'DEPLOYED PROJECTS:',
-      '  1. Ironcore Fitness -> Modern Gym Platform (Next.js, TypeScript, Tailwind, Vercel)',
-      '  2. StudyPilot AI    -> AI Study Planning Web App (React/Next.js, Gemini API, Adaptive Logic)',
-      '  3. Skillora         -> Freelancer & Client Marketplace Concept (React, Scalable UI)'
+      `PROJECT CATALOG (${projects.length}):`,
+      ...projects.map((project, i) => `  ${i + 1}. ${project.title} — ${getProjectStatus(project)}`)
     ],
     education: [
       'ACADEMIC PROFILE:',

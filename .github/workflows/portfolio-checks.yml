@@ -1,0 +1,21 @@
+name: Portfolio checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feat/expand-portfolio-projects]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run lint
+      - run: node --test tests/projects.test.mjs
+      - run: npm run build

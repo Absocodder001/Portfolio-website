@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { projects } from '../data/projects';
 import { ArrowRight, Terminal, ChevronDown } from 'lucide-react';
 import InteractiveParticleSilk from './InteractiveParticleSilk';
 import { ScrollReveal } from './ScrollReveal';
@@ -115,8 +116,8 @@ export default function Hero() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-neutral-800 font-mono text-xs">
                 <div className="p-3 rounded-lg bg-neutral-900/60 border border-neutral-800">
                   <div className="text-neutral-500 text-[10px] uppercase">PROJECTS</div>
-                  <div className="text-white text-base font-bold font-['Space_Grotesk'] mt-0.5">2 LIVE</div>
-                  <div className="text-[10px] text-neutral-400">+ 1 concept</div>
+                  <div className="text-white text-base font-bold font-['Space_Grotesk'] mt-0.5">{projects.length} TOTAL</div>
+                  <div className="text-[10px] text-neutral-400">Demos & development</div>
                 </div>
 
                 <div className="p-3 rounded-lg bg-neutral-900/60 border border-neutral-800">
