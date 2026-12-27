@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { projects, slides, getProjectStatus } from '../src/data/projects.js';
 
-test('all 13 catalog entries map to unique corresponding carousel slides', () => {
-  assert.equal(projects.length, 13);
+test('all 12 catalog entries map to unique corresponding carousel slides', () => {
+  assert.equal(projects.length, 12);
+  assert.ok(!projects.some(p => p.id === 'portfolio' || p.title === 'Personal Portfolio'));
+  assert.ok(!slides.some(s => s.title === 'Personal Portfolio'));
   assert.equal(slides.length, projects.length);
   assert.equal(new Set(projects.map(p => p.id)).size, projects.length);
   assert.equal(new Set(slides.map(s => s.image)).size, slides.length);

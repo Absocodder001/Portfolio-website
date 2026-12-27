@@ -177,21 +177,6 @@ export const projects = [
     githubUrl: null,
   },
   {
-    id: "portfolio",
-    codeId: "PROJ-11 // PERSONAL PORTFOLIO",
-    title: "Personal Portfolio",
-    subtitle: "Interactive developer portfolio",
-    category: "LIVE PORTFOLIO",
-    tagline: "Interactive developer portfolio",
-    description: "Interactive developer portfolio.",
-    fullDescription: "Interactive developer portfolio. Responsive project presentation. Interactive particle fabric. Animated project carousel.",
-    highlights: ["Responsive project presentation","Interactive particle fabric","Animated project carousel"],
-    techStack: ["React","Vite","Tailwind CSS","Three.js","GSAP"],
-    icon: Gamepad2,
-    liveUrl: null,
-    githubUrl: "https://github.com/Absocodder001/Portfolio-website",
-  },
-  {
     id: "client-hunter",
     codeId: "PROJ-12 // RAEL CLIENT HUNTER",
     title: "Rael Client Hunter",
@@ -232,4 +217,4 @@ export const slides = [
   ...projects.slice(5).map(project => ({ title: project.title, caption: project.tagline, label: project.category, image: `/projects/${project.id}.svg`, alt: `Illustrative ${project.title} project artwork`, liveUrl: project.liveUrl })),
 ];
 
-export const getProjectStatus = project => project.id === 'dont-open-the-door' ? 'PLAYABLE DEMO' : project.liveUrl || project.id === 'portfolio' ? 'LIVE PROJECT' : project.id === 'skillora' || project.id === 'project-tracker' ? 'CONCEPT' : 'DEVELOPMENT PROJECT';
+export const getProjectStatus = project => project.id === 'dont-open-the-door' ? 'PLAYABLE DEMO' : project.liveUrl ? 'LIVE PROJECT' : project.id === 'skillora' || project.id === 'project-tracker' ? 'CONCEPT' : 'DEVELOPMENT PROJECT';
