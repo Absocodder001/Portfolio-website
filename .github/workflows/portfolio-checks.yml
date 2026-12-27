@@ -17,4 +17,5 @@ jobs:
           node-version: '24'
       - run: npm ci
       - run: npm run lint
+      - run: node --test tests/projects.test.mjs
       - run: npm run build
