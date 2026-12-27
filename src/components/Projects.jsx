@@ -15,7 +15,7 @@ export default function Projects() {
         </div>
         <div className="max-w-sm text-sm text-neutral-400 leading-relaxed">Web projects, AI tools, a playable game, and concepts in progress. Drag the line, browse the prints, and open a project to explore the work.</div>
       </div>
-      <PolaroidLineCarousel slides={slides} ariaLabel="Abhijeet Yadav featured projects" height="min(77svh,750px)" cardWidth={330} sag={46} swing={0.85} autoplay={5800} onSelect={i => setActiveModalProject(projects[i])} />
+      <PolaroidLineCarousel slides={slides} ariaLabel="Abhijeet Yadav featured projects" height="min(77svh,750px)" cardWidth={330} sag={46} swing={0.85} autoplay={activeModalProject ? 0 : 5800} onSelect={i => setActiveModalProject(projects[i])} />
       <p className="relative text-center text-[11px] font-mono text-neutral-500 px-6 pb-6">Project preview artwork is illustrative; the game print uses a real screenshot. Open a live link to try a project.</p>
       <ProjectModal project={activeModalProject} onClose={() => setActiveModalProject(null)} />
     </section>

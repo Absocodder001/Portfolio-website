@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { getProjectStatus } from '../data/projects';
 import { X, ExternalLink, CheckCircle2, Cpu, Layers } from 'lucide-react';
 
@@ -17,13 +18,18 @@ export default function ProjectModal({ project, onClose }) {
       if (event.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', dismissOnEscape);
-    return () => window.removeEventListener('keydown', dismissOnEscape);
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', dismissOnEscape);
+      document.body.style.overflow = oldOverflow;
+    };
   }, [project, onClose]);
 
   if (!project) return null;
 
-  return (
-    <div onClick={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
+  return createPortal(
+    <div onClick={onClose} className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
       <div 
         role="dialog"
         aria-modal="true"
@@ -32,7 +38,7 @@ export default function ProjectModal({ project, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-[#101014] border-b border-neutral-800 font-mono text-xs">
+        <div className="flex shrink-0 items-center justify-between px-6 py-4 bg-[#101014] border-b border-neutral-800 font-mono text-xs">
           <div className="flex items-center gap-2 text-white">
             <Cpu className="w-4 h-4 text-neutral-400" />
             <span className="font-bold">SYSTEM_SPECIFICATION // {project.codeId}</span>
@@ -47,7 +53,7 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
+        <div className="min-h-0 flex-1 p-6 sm:p-8 overflow-y-auto space-y-6">
           
           {/* Title & Actions */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -137,7 +143,7 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-3 bg-[#101014] border-t border-neutral-800 flex items-center justify-between font-mono text-xs text-neutral-400">
+        <div className="px-6 py-3 bg-[#101014] border-t border-neutral-800 flex shrink-0 flex-wrap gap-2 items-center justify-between font-mono text-xs text-neutral-400">
           <span>STATUS: {getProjectStatus(project)}</span>
           <button
             onClick={onClose}
@@ -147,6 +153,7 @@ export default function ProjectModal({ project, onClose }) {
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
